@@ -1,17 +1,11 @@
 import sys
 
-def main(lines):
-    pass
-
 if __name__ == "__main__":
     if(len(sys.argv) < 2):
-        print("No filename was supplied, so running test cases")
-        main("")
+        print("No filename was supplied - defaulting to sample.txt")
+        filename = "day1/sample.txt"
     else:
-        try:
-            with open(sys.argv[1], 'r') as inputfile:
-                lines = [line.strip() for line in inputfile.readlines()]
-            main(lines)
+        filename = sys.argv[1]
 
-        except:
-            print(f"Error reading file: {sys.argv[1]}")
+    with open(filename, 'r') as inputfile:
+        lines = [line.strip() for line in inputfile.readlines() if len(line) > 0]
